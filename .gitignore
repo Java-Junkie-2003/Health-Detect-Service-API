@@ -1,0 +1,69 @@
+# ---- Python bytecode / cache ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- C extensions ----
+*.so
+
+# ---- Virtual envs ----
+.venv/
+venv/
+env/
+ENV/
+.python-version
+pip-wheel-metadata/
+.python-eggs/
+
+# ---- Packaging / build artifacts ----
+build/
+dist/
+.eggs/
+*.egg-info/
+wheels/
+share/python-wheels/
+*.egg
+.installed.cfg
+
+# ---- Test / Coverage ----
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.hypothesis/
+
+# ---- Type checking / linting caches ----
+.mypy_cache/
+.pytype/
+.pyre/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# ---- Notebooks ----
+.ipynb_checkpoints/
+*.ipynb
+
+# ---- Logs / temp ----
+logs/
+*.log
+tmp/
+temp/
+
+# ---- Editor / IDE ----
+.vscode/
+.idea/
+*.code-workspace
+
+# ---- OS cruft ----
+.DS_Store
+Thumbs.db
+
+# ---- Env & secrets ----
+.env
+.env.*
+!*.example
+*.local
