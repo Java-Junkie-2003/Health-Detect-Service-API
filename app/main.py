@@ -5,7 +5,7 @@ from io import BytesIO
 from fastapi import FastAPI, UploadFile, File, Query
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
-
+from dotenv import load_dotenv
 from app.inference import YoloDiseaseModel
 from app.schemas import PredictResponse, Box  # giữ nguyên response_model
 
@@ -13,7 +13,8 @@ from app.schemas import PredictResponse, Box  # giữ nguyên response_model
 from google import genai
 from google.genai import types
 
-MODEL_PATH = "./models/best.pt"
+MODEL_PATH = os.getenv("MODEL_PATH", "./models/best.pt")
+GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY", "")
 model = YoloDiseaseModel(MODEL_PATH)
 
 app = FastAPI(title="Bok choy Disease Detector", version="1.1.0")
@@ -29,10 +30,9 @@ def health():
     return {"status": "ok", "device": model.device}
 
 def _ask_gemini_with_image(image_bytes: bytes, meta: dict) -> str:
-    api_key = 'AIzaSyApjvAcm8E-445Nk_--Pzn980RRu4351ZE'
-    if not api_key:
+    if not GOOGLE_API_KEY:
         return ""
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=GOOGLE_API_KEY)
     MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
     context_lines = [
